@@ -722,6 +722,9 @@ if (${EMSCRIPTEN})
         "${NATIVE_DIR}/jsdos/jsdos-asyncify.cpp"
         "${NATIVE_DIR}/jsdos/jsdos-wasmjit.cpp")
     target_compile_definitions(wdosbox-x-jspi PRIVATE JSPI)
+    # fury: outside LTO -- core_dynrec calls its EM_JS functions from another TU, and
+    # under LTO wasm-ld reports them undefined
+    set_source_files_properties("${NATIVE_DIR}/jsdos/jsdos-wasmjit.cpp" PROPERTIES COMPILE_OPTIONS "-fno-lto")
 
     set_target_properties(wdosbox-x PROPERTIES SUFFIX .js)
     set_target_properties(wdosbox-x-jspi PROPERTIES SUFFIX .js)
