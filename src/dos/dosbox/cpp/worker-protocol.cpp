@@ -4,6 +4,7 @@
 
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <string>
 
 #include <sockdrive.h>
@@ -941,46 +942,78 @@ EM_JS(void, emsc_pack_fs_to_bundle, (bool onlyChanges), {
 // clang-format on
 
 void client_frame_set_size(int width, int height) {
-  if (frameRgb) {
+  // fury: frameRgb mirrors the page's copy, which is zeroed only when the size changes,
+  // so lines sent unchanged in a merged span match it
+  if (!frameRgb || width != frameWidth || height != frameHeight) {
     delete[] frameRgb;
+    frameHeight = height;
+    frameWidth = width;
+    frameRgb = new uint8_t[width * height * 3]();
   }
-  frameHeight = height;
-  frameWidth = width;
-  frameRgb = new uint8_t[width * height * 3];
   emsc_ws_client_frame_set_size(width, height);
 }
+
+// fury: four pixels a step as words; the byte loop was the worker's per-frame cost
+static void rgbaToRgb(uint8_t* dst, const uint8_t* src, uint32_t pixels, bool bgra) {
+  uint32_t quads = pixels & ~3u;
+  for (uint32_t i = 0; i < quads; i += 4) {
+    uint32_t p[4];
+    memcpy(p, src, 16);
+    if (bgra) {
+      for (int k = 0; k < 4; ++k) {
+        p[k] = (p[k] & 0x0000FF00u) | ((p[k] >> 16) & 0xFFu) | ((p[k] & 0xFFu) << 16);
+      }
+    }
+    uint32_t o[3] = {(p[0] & 0xFFFFFFu) | (p[1] << 24), ((p[1] >> 8) & 0xFFFFu) | (p[2] << 16),
+                     ((p[2] >> 16) & 0xFFu) | (p[3] << 8)};
+    memcpy(dst, o, 12);
+    src += 16;
+    dst += 12;
+  }
+  uint8_t r = bgra ? 2 : 0;
+  uint8_t b = bgra ? 0 : 2;
+  for (uint32_t i = quads; i < pixels; ++i) {
+    dst[0] = src[r];
+    dst[1] = src[1];
+    dst[2] = src[b];
+    dst += 3;
+    src += 4;
+  }
+}
+
+// fury: batches up to this many lines apart go to the page as one span (one slice,
+// one transfer), the lines between taken unchanged from frameRgb
+static const uint32_t kMergeGap = 16;
 
 void client_frame_update_lines(uint32_t *lines, uint32_t batchCount, void *rgba, bool bgra) {
   if (!frameRgb) {
     return;
   }
 
-  uint8_t r = 0;
-  uint8_t b = 2;
-  if (bgra) {
-    r = 2;
-    b = 0;
-  }
-
   emsc_start_frame_update();
+  uint32_t spanStart = 0;
+  uint32_t spanEnd = 0;
+  bool open = false;
   for (uint32_t i = 0; i < batchCount; ++i) {
     uint32_t base = i * 3;
     uint32_t start = lines[base];
     uint32_t count = lines[base + 1];
     uint32_t offset = lines[base + 2];
 
-    uint8_t* bpp3Begin = frameRgb + start * frameWidth * 3;
-    uint8_t* bpp3 = bpp3Begin;
-    uint8_t* bpp4 = (uint8_t*) rgba + offset;
-    uint8_t* bpp4End = bpp4 + sizeof(uint32_t) * count * frameWidth;
-    while (bpp4 < bpp4End) {
-      bpp3[0] = bpp4[r];
-      bpp3[1] = bpp4[1];
-      bpp3[2] = bpp4[b];
-      bpp3 += 3;
-      bpp4 += 4;
+    rgbaToRgb(frameRgb + start * frameWidth * 3, (const uint8_t*) rgba + offset, count * frameWidth, bgra);
+    if (open && start >= spanEnd && start - spanEnd <= kMergeGap) {
+      spanEnd = start + count;
+      continue;
     }
-    emsc_add_frame_line(start, bpp3Begin, 3 * count * frameWidth);
+    if (open) {
+      emsc_add_frame_line(spanStart, frameRgb + spanStart * frameWidth * 3, 3 * (spanEnd - spanStart) * frameWidth);
+    }
+    spanStart = start;
+    spanEnd = start + count;
+    open = true;
+  }
+  if (open) {
+    emsc_add_frame_line(spanStart, frameRgb + spanStart * frameWidth * 3, 3 * (spanEnd - spanStart) * frameWidth);
   }
   emsc_end_frame_update(frameRgb, frameWidth, frameHeight);
 }
