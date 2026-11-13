@@ -87,7 +87,9 @@ else ()
 	set(JSDOS_EXTRA_CFLAGS "" CACHE STRING "extra compile+link flags for the release build")
 	message(STATUS "fury: opt ${JSDOS_OPT} extra '${JSDOS_EXTRA_CFLAGS}'")
 	separate_arguments(JSDOS_EXTRA_LIST UNIX_COMMAND "${JSDOS_EXTRA_CFLAGS}")
-	add_compile_options(${JSDOS_OPT} ${JSDOS_EXTRA_LIST})
+	# fury: -flto=thin at compile too; given only at link, nothing but the system
+	# libraries was LTO bitcode
+	add_compile_options(${JSDOS_OPT} ${JSDOS_EXTRA_LIST} -flto=thin)
 	set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} ${JSDOS_OPT} ${JSDOS_EXTRA_CFLAGS} -flto=thin")
 endif()
 
