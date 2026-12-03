@@ -1,6 +1,8 @@
 #include <emscripten.h>
 #include <protocol.h>
 #include <timer.h>
+#include <config.h>
+#include <joystick.h>
 
 #include <cstdio>
 #include <cstdlib>
@@ -112,9 +114,15 @@ EM_JS(void, ws_init_runtime, (const char* sessionId), {
       }
     };
     Module.onBackendEvent = function (json) {
-        console.log("backend event", json);
         const message = JSON.parse(json);
+        if (message.type !== "wc-joystick") {
+            console.log("backend event", json);
+        }
         switch (message.type) {
+            case "wc-joystick": {
+              Module._joystickState(message.on ? 1 : 0, message.x, message.y, message.lt, message.rt,
+                                    message.buttons);
+            } break;
             case "wc-trigger-event": {
               if (Module._TriggerEventByName) {
                 // defined with MAPPER_AddHandler
@@ -1050,6 +1058,20 @@ extern "C" void EMSCRIPTEN_KEEPALIVE mouseButton(int button, bool pressed, uint6
 
 extern "C" void EMSCRIPTEN_KEEPALIVE mouseSync(uint64_t syncMs) {
   server_mouse_sync(syncMs);
+}
+
+// fury: the page's controller is the gameport's: stick A the left stick and buttons 1-2, stick B
+// the triggers (x the left, y the right, -1 at rest) and buttons 3-4. Off, the port has no stick
+extern "C" void EMSCRIPTEN_KEEPALIVE joystickState(bool on, float x, float y, float lt, float rt, int buttons) {
+  JOYSTICK_Enable(0, on);
+  JOYSTICK_Enable(1, on);
+  JOYSTICK_Move_X(0, x);
+  JOYSTICK_Move_Y(0, y);
+  JOYSTICK_Move_X(1, lt);
+  JOYSTICK_Move_Y(1, rt);
+  for (int i = 0; i < 4; ++i) {
+    JOYSTICK_Button(i / 2, i % 2, (buttons >> i) & 1);
+  }
 }
 
 extern "C" void EMSCRIPTEN_KEEPALIVE exitRuntime() {
