@@ -49,8 +49,10 @@ EM_ASYNC_JS(void, syncSleep, (unsigned int ms, bool nonSkippable), {
 
     return new Promise((resolve) => {
       Module.sync_sleep(() => {
-        Module.sleep_time += now - Module.sleep_started_at;
-        Module.last_wakeup = now;
+        // fury: 'now' is when the sleep began; the page's answer comes later
+        const woke = Date.now();
+        Module.sleep_time += woke - Module.sleep_started_at;
+        Module.last_wakeup = woke;
         resolve();
       });
     });
