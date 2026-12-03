@@ -31,6 +31,31 @@ EM_JS(int, fury_jit_instantiate, (const uint8_t* bytes, int len), {
   }
 });
 
+// a shared module of COUNT block functions, exported as f0, f1, ...: each
+// gets a table slot, written to IDX. 0 when the browser refuses
+EM_JS(int, fury_jit_instantiate_batch, (const uint8_t* bytes, int len, int count, uint32_t* idx), {
+  try {
+    const mod = new WebAssembly.Module(HEAPU8.subarray(bytes, bytes + len));
+    const fns = new WebAssembly.Instance(mod, { env: { memory: wasmMemory, table: wasmTable } }).exports;
+    let pool = Module.furyTablePool;
+    for (let i = 0; i < count; i++) {
+      if (!pool || pool.length === 0) {
+        const base = wasmTable.grow(4096);
+        pool = Module.furyTablePool = [];
+        for (let j = base + 4095; j >= base; j--) pool.push(j);
+      }
+      const slot = pool.pop();
+      wasmTable.set(slot, fns["f" + i]);
+      HEAPU32[(idx >> 2) + i] = slot;
+    }
+    return 1;
+  } catch (e) {
+    Module.furyJitError = String(e && e.message ? e.message : e);
+    err("fury_jit_instantiate_batch: " + Module.furyJitError);
+    return 0;
+  }
+});
+
 // a cleared block's module: dropping the table's reference lets the
 // browser collect it, and the slot goes back to the pool
 EM_JS(void, fury_jit_release, (int idx), {
