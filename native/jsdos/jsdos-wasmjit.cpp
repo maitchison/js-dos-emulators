@@ -70,6 +70,12 @@ EM_JS(int, fury_jit_option, (const char* name, int dflt), {
   return o && typeof o[k] === "number" ? o[k] : dflt;
 });
 
+// which browser's limits apply: 1 Chrome and its kin, 2 Firefox, 0 another
+EM_JS(int, fury_jit_browser, (), {
+  const ua = (globalThis.navigator && navigator.userAgent) || "";
+  return ua.indexOf("Firefox/") >= 0 ? 2 : ua.indexOf("Chrome/") >= 0 || ua.indexOf("Chromium/") >= 0 ? 1 : 0;
+});
+
 // the counters build's clock and its console line
 EM_JS(double, fury_jit_now, (), { return performance.now(); });
 EM_JS(void, fury_jit_log, (const char* line), { console.log(UTF8ToString(line)); });
