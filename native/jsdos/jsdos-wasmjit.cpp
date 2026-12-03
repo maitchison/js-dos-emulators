@@ -38,6 +38,10 @@ EM_JS(void, fury_jit_release, (int idx), {
   Module.furyTablePool.push(idx);
 });
 
+// the counters build's clock and its console line
+EM_JS(double, fury_jit_now, (), { return performance.now(); });
+EM_JS(void, fury_jit_log, (const char* line), { console.log(UTF8ToString(line)); });
+
 EM_JS(void, fury_jit_last_error, (char* buf, int len), {
   stringToUTF8(Module.furyJitError || "", buf, len);
 });
