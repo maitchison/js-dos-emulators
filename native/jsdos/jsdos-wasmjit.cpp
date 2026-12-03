@@ -38,6 +38,13 @@ EM_JS(void, fury_jit_release, (int idx), {
   Module.furyTablePool.push(idx);
 });
 
+// a number a test page set before the emulator started (globalThis.FURY_JIT)
+EM_JS(int, fury_jit_option, (const char* name, int dflt), {
+  const o = globalThis.FURY_JIT;
+  const k = UTF8ToString(name);
+  return o && typeof o[k] === "number" ? o[k] : dflt;
+});
+
 // the counters build's clock and its console line
 EM_JS(double, fury_jit_now, (), { return performance.now(); });
 EM_JS(void, fury_jit_log, (const char* line), { console.log(UTF8ToString(line)); });
