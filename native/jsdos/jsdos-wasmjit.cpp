@@ -31,12 +31,54 @@ EM_JS(int, fury_jit_instantiate, (const uint8_t* bytes, int len), {
   }
 });
 
+// a shared module of COUNT block functions, exported as f0, f1, ...: each
+// gets a table slot, written to IDX. 0 when the browser refuses
+EM_JS(int, fury_jit_instantiate_batch, (const uint8_t* bytes, int len, int count, uint32_t* idx), {
+  try {
+    const mod = new WebAssembly.Module(HEAPU8.subarray(bytes, bytes + len));
+    const fns = new WebAssembly.Instance(mod, { env: { memory: wasmMemory, table: wasmTable } }).exports;
+    let pool = Module.furyTablePool;
+    for (let i = 0; i < count; i++) {
+      if (!pool || pool.length === 0) {
+        const base = wasmTable.grow(4096);
+        pool = Module.furyTablePool = [];
+        for (let j = base + 4095; j >= base; j--) pool.push(j);
+      }
+      const slot = pool.pop();
+      wasmTable.set(slot, fns["f" + i]);
+      HEAPU32[(idx >> 2) + i] = slot;
+    }
+    return 1;
+  } catch (e) {
+    Module.furyJitError = String(e && e.message ? e.message : e);
+    err("fury_jit_instantiate_batch: " + Module.furyJitError);
+    return 0;
+  }
+});
+
 // a cleared block's module: dropping the table's reference lets the
 // browser collect it, and the slot goes back to the pool
 EM_JS(void, fury_jit_release, (int idx), {
   wasmTable.set(idx, null);
   Module.furyTablePool.push(idx);
 });
+
+// a number a test page set before the emulator started (globalThis.FURY_JIT)
+EM_JS(int, fury_jit_option, (const char* name, int dflt), {
+  const o = globalThis.FURY_JIT;
+  const k = UTF8ToString(name);
+  return o && typeof o[k] === "number" ? o[k] : dflt;
+});
+
+// which browser's limits apply: 1 Chrome and its kin, 2 Firefox, 0 another
+EM_JS(int, fury_jit_browser, (), {
+  const ua = (globalThis.navigator && navigator.userAgent) || "";
+  return ua.indexOf("Firefox/") >= 0 ? 2 : ua.indexOf("Chrome/") >= 0 || ua.indexOf("Chromium/") >= 0 ? 1 : 0;
+});
+
+// the counters build's clock and its console line
+EM_JS(double, fury_jit_now, (), { return performance.now(); });
+EM_JS(void, fury_jit_log, (const char* line), { console.log(UTF8ToString(line)); });
 
 EM_JS(void, fury_jit_last_error, (char* buf, int len), {
   stringToUTF8(Module.furyJitError || "", buf, len);
