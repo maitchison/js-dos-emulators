@@ -1,3 +1,19 @@
+# jit-0111 (Airtime 0.11.1 web JIT candidate)
+
+The controller build below (`b8cfaa5`) with the web JIT changes of
+`fury-j521l` merged in (fury-cjinl): hot threshold 512, hot blocks compiled
+50 to a shared module, a 32 MB code cache, the live-module cap per browser
+(Chrome's 32768), and MMX as wasm SIMD. `native/dosbox-x` is dosbox-x branch
+`fury-jit-0111`: `971acb44d8` merged with dosbox-x `fury-j521l`.
+
+Built with Emscripten 6.0.9, configured as below but with
+
+    '-DJSDOS_EXTRA_CFLAGS=-DFURY_WASMJIT -DFURY_HOT_THRESHOLD=512 -DFURY_JIT_BATCH=50 -DFURY_CACHE_MB=32 -DFURY_MMX_INLINE -DFURY_MMX_MEMORY'
+
+then `ninja -C build/release wdosbox-x-jspi`.
+
+---
+
 # fury-joystick-20261204
 
 The js-dos emulators build that ninetysix.io serves to browsers with JSPI, as
