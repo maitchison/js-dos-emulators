@@ -1,3 +1,14 @@
+# jit-0111b (JIT sleep fix on jit-0111)
+
+jit-0111 below plus one change, `native/jsdos/jsdos-asyncify.cpp` (fury-kd2j4):
+when a JSPI sleep wakes, it records the time it woke, not the time it
+began. Before, `sleep_time` stayed 0 and the next skippable yield came 24 ms
+after the previous one began rather than 24 ms after the page answered.
+`native/dosbox-x` is unchanged (`814289538`). Same flags and toolchain as
+jit-0111.
+
+---
+
 # jit-0111 (Airtime 0.11.1 web JIT candidate)
 
 The controller build below (`b8cfaa5`) with the web JIT changes of
