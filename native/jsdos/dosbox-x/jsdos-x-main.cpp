@@ -26,7 +26,7 @@
  *  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
  */
 
-#ifdef GL4ES
+#if defined(GL4ES) && !defined(FURY_LITE)
 #include <gl4esinit.h>
 #endif
 
@@ -7878,7 +7878,7 @@ void DISP2_Init(uint8_t color), DISP2_Shut();
 //extern void UI_Init(void);
 void grGlideShutdown(void);
 
-#ifdef GL4ES
+#if defined(GL4ES) && !defined(FURY_LITE)
 extern bool glfx = false;
 #endif
 int jsdos_main(Config *config) SDL_MAIN_NOEXCEPT {
@@ -8977,7 +8977,7 @@ int jsdos_main(Config *config) SDL_MAIN_NOEXCEPT {
 #endif
 
             if (initFlags & SDL_INIT_VIDEO) {
-#ifdef GL4ES
+#if defined(GL4ES) && !defined(FURY_LITE)
               initialize_gl4es();
               glfx = true;
               printf("glfx enabled\n");

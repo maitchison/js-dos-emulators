@@ -652,6 +652,8 @@ set(SOURCES_X_JSDOS_MAIN
         "${NATIVE_DIR}/jsdos/jsdos-net.cpp"
         )
 
+include("${TARGETS_DIR}/fury-lite.cmake")
+
 add_library(libdosbox-x-sdl2 OBJECT ${SOURCES_X_SDL} ${SOURCES_X_CORE} ${SOURCES_X_JSDOS_CORE})
 target_compile_definitions(libdosbox-x-sdl2 PUBLIC ${DEFINITIONS_CORE_X})
 set_property(TARGET libdosbox-x-sdl2 PROPERTY CXX_STANDARD 11)
@@ -666,6 +668,7 @@ set_property(TARGET libdosbox-x-jsdos PROPERTY CXX_STANDARD 11)
 set(DOSBOX_X_INCLUDE_DIRECTORIES
         "${NATIVE_DIR}/config"
         "${NATIVE_DIR}/jsdos/include"
+        "${NATIVE_DIR}/jsdos/lite"
         "${DBX_PATH}/include"
         "${DBX_PATH}/src/aviwriter"
         "${DBX_PATH}/src/hardware/snd_pc98/cbus"
@@ -689,7 +692,7 @@ target_include_directories(libdosbox-x-jsdos PUBLIC
         "${NATIVE_DIR}/sdl2net"
         )
 
-if (GL4ES)
+if (GL4ES AND NOT FURY_LITE)
     target_include_directories(libdosbox-x-jsdos PUBLIC ${GL4ES_INCLUDE})
 endif()
 
@@ -726,8 +729,8 @@ if (${EMSCRIPTEN})
     set_target_properties(wdosbox-x PROPERTIES SUFFIX .js)
     set_target_properties(wdosbox-x-jspi PROPERTIES SUFFIX .js)
 
-    target_link_libraries(wdosbox-x libdosbox-x-jsdos libzip "${GL4ES_LIBRARY}")
-    target_link_libraries(wdosbox-x-jspi libdosbox-x-jsdos libzip "${GL4ES_LIBRARY}")
+    target_link_libraries(wdosbox-x libdosbox-x-jsdos libzip ${GL4ES_LIBRARY})
+    target_link_libraries(wdosbox-x-jspi libdosbox-x-jsdos libzip ${GL4ES_LIBRARY})
 
     set(WDOSBOXX_LINK_OPTIONS
         ${EM_LINK_OPTIONS}
@@ -761,11 +764,14 @@ if (${EMSCRIPTEN})
 
     target_link_options(wdosbox-x-jspi PUBLIC
         ${WDOSBOXX_LINK_OPTIONS}
+        ${LITE_LINK_OPTIONS}
         -sJSPI=1 "-sJSPI_EXPORTS=['runRuntime']" "-sJSPI_IMPORTS=['syncSleep']"
         "-sEXPORT_NAME='WDOSBOXXJSPI'"
     )
 
-    add_dependencies(wdosbox-x gl4es)
+    if (NOT FURY_LITE)
+        add_dependencies(wdosbox-x gl4es)
+    endif ()
 elseif (APPLE)
     target_link_libraries(dosbox-x-sdl2
             ${SDL2_LIBRARIES}
