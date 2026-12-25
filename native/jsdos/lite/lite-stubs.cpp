@@ -232,3 +232,19 @@ std::map<int, int> lowboxdrawmap {
     {1, 201}, {2, 187}, {3, 200}, {4, 188}, {5, 186}, {6, 205}, {0xe, 178},
     {0x10, 206}, {0x14, 177}, {0x15, 202}, {0x16, 203}, {0x17, 185}, {0x19, 204}, {0x1a, 176},
 };
+
+// Network cards, parallel ports, MIDI and the MPU-401. serial1 and serial2 stay as they are by default, "dummy".
+#include "parport.h"
+CParallel* parallelPortObjects[9] = {};
+void PARALLEL_Init() {}
+void BIOS_Post_register_parports() {}
+unsigned int bios_post_parport_count() { return 0; }
+uint8_t CParallel::getPrinterStatus() { return 0; }
+void CParallel::initialize() {}
+void NE2K_Init() {}
+void MPU401_Init() {}
+int MPU401_GetIRQ() { return 0; }
+void MIDI_Init() {}
+bool MIDI_Available(void) { return false; }
+void MIDI_RawOutByte(uint8_t) {}
+void on_mouse_event_for_serial(int, int, uint8_t) {}

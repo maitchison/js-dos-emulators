@@ -180,6 +180,29 @@ if (FURY_LITE)
             hardware/vga_pc98_gdc_draw ints/int_dosv ints/pc98_lio
             # keyboard layouts and code page fonts
             dos/dos_keyboard_layout
+            # network cards, printer and parallel ports, serial devices, MIDI
+            misc/ethernet_slirp misc/ethernet_nothing misc/ethernet misc/ethernet_pcap
+            hardware/mpu401 hardware/ne2000 hardware/serialport/serialfile
+            hardware/serialport/serialmouse hardware/serialport/libserial
+            hardware/serialport/seriallog hardware/serialport/nullmodem
+             hardware/serialport/softmodem
+            hardware/serialport/misc_util hardware/serialport/directserial
+            hardware/parport/printer_redir hardware/parport/printer hardware/parport/filelpt
+            hardware/parport/parport hardware/parport/directlpt hardware/parport/printer_charmaps
+            libs/fluidsynth/fluid_event libs/fluidsynth/fluid_iir_filter libs/fluidsynth/fluid_seq
+            libs/fluidsynth/fluid_mdriver libs/fluidsynth/fluid_aufile libs/fluidsynth/fluid_hash
+            libs/fluidsynth/fluid_conv libs/fluidsynth/fluid_rvoice_dsp libs/fluidsynth/fluid_sdl2
+            libs/fluidsynth/fluid_seqbind libs/fluidsynth/fluid_defsfont libs/fluidsynth/fluid_dll
+            libs/fluidsynth/fluid_chorus libs/fluidsynth/fluid_rev libs/fluidsynth/fluid_rvoice
+            libs/fluidsynth/fluid_tuning libs/fluidsynth/fluid_rvoice_mixer
+            libs/fluidsynth/fluid_synth libs/fluidsynth/fluid_midi_router libs/fluidsynth/fluid_chan
+            libs/fluidsynth/fluid_gen libs/fluidsynth/fluid_list libs/fluidsynth/fluid_lfo
+            libs/fluidsynth/fluid_sys libs/fluidsynth/fluid_dsound
+            libs/fluidsynth/fluid_filerenderer libs/fluidsynth/fluid_adsr_env
+            libs/fluidsynth/fluid_ramsfont libs/fluidsynth/fluid_cmd libs/fluidsynth/fluid_midi
+            libs/fluidsynth/fluid_rvoice_event libs/fluidsynth/fluid_settings
+            libs/fluidsynth/fluid_mod libs/fluidsynth/fluid_ringbuffer libs/fluidsynth/fluid_voice
+            libs/fluidsynth/fluid_adriver gui/midi debug/debug debug/debug_disasm 
             # replaced by lite/lite-scalers.cpp
             gui/render_scalers
             )
