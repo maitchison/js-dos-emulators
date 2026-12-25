@@ -9,6 +9,9 @@
 #include "glide.h"
 #include "control.h"
 #include "joystick.h"
+#include "bios_disk.h"
+#include "ide.h"
+#include "../../dosbox-x/src/dos/drives.h"
 #include "logging.h"
 #include "mapper.h"
 #include "mem.h"
@@ -76,6 +79,81 @@ void DISNEY_Close() {}
 bool DISNEY_HasInit() { return false; }
 bool DISNEY_ShouldInit() { return false; }
 Bitu DISNEY_BasePort() { return 0; }
+
+// ---- CD, image and overlay drives, disk controllers ------------------------
+
+// The DOS kernel asks a drive with dynamic_cast whether it is one of these. No such
+// drive is ever made, so the answer needs only a type to compare with: a typeinfo
+// that no object has.
+extern "C" const void* _ZTVN10__cxxabiv117__class_type_infoE[];
+#define NO_DRIVE_TYPE(MANGLED) \
+    extern "C" const void* const _ZTI##MANGLED[2] = { &_ZTVN10__cxxabiv117__class_type_infoE[2], #MANGLED };
+NO_DRIVE_TYPE(8fatDrive)
+NO_DRIVE_TYPE(8isoDrive)
+NO_DRIVE_TYPE(13Overlay_Drive)
+NO_DRIVE_TYPE(11physfsDrive)
+NO_DRIVE_TYPE(16physfscdromDrive)
+
+const FAT_BootSector::bpb_union_t& fatDrive::GetBPB(void) { lite_missing("fatDrive"); }
+void fatDrive::SetBPB(const FAT_BootSector::bpb_union_t&) { lite_missing("fatDrive"); }
+uint32_t fatDrive::getSectorCount(void) { lite_missing("fatDrive"); }
+uint8_t fatDrive::readSector(uint32_t, void*) { lite_missing("fatDrive"); }
+uint8_t fatDrive::writeSector(uint32_t, void*) { lite_missing("fatDrive"); }
+std::string Overlay_Drive::GetHostName(const char*) { lite_missing("Overlay_Drive"); }
+std::string prefix_overlay = ".DBOVERLAY";
+
+extern "C" int SDL_CDROMInit(void) { return 0; }
+extern "C" void SDL_CDROMQuit(void) {}
+void CDROM_Image_Init() {}
+void MSCDEX_Init() {}
+void MSCDEX_Startup(Section*) {}
+void MSCDEX_SetCDInterface(int, int) {}
+int MSCDEX_AddDrive(char, const char*, uint8_t& subUnit) { subUnit = 0; return 2; }
+int MSCDEX_RemoveDrive(char) { return 0; }
+bool MSCDEX_HasMediaChanged(uint8_t) { return false; }
+bool MSCDEX_GetVolumeName(uint8_t, char*) { return false; }
+bool GetMSCDEXDrive(unsigned char, CDROM_Interface**) { return false; }
+
+const char* ide_names[MAX_IDE_CONTROLLERS] = {
+    "ide, primary", "ide, secondary", "ide, tertiary", "ide, quaternary",
+    "ide, quinternary", "ide, sexternary", "ide, septernary", "ide, octernary"
+};
+void IDE_Init() {}
+void BIOS_Post_register_IDE() {}
+void IDE_CDROM_DetachAll() {}
+void IDE_Hard_Disk_Detach(unsigned char) {}
+void IDE_ResetDiskByBIOS(unsigned char) {}
+void IDE_EmuINT13DiskReadByBIOS(unsigned char, unsigned int, unsigned int, unsigned) {}
+void IDE_EmuINT13DiskReadByBIOS_LBA(unsigned char, uint64_t) {}
+bool IDE_GetPhysGeometry(unsigned char, uint32_t&, uint32_t&, uint32_t&, uint32_t&) { return false; }
+void runBoot(const char*) { lite_missing("BOOT"); }
+void FDC_Primary_Init() {}
+void BIOS_Post_register_FDC() {}
+
+// from drive_fat.cpp, for the one code page here, 437
+static bool no_83_char(int c) {
+    return c <= 32 || c == 127 || strchr("\"+=,;:<>[]|\\?*", c) != NULL;
+}
+bool filename_not_8x3(const char* n) {
+    unsigned int i;
+    for (i = 0; *n != 0 && *n != '.'; i++, n++) if (no_83_char(*n & 0xFF)) return true;
+    if (!i || i > 8) return true;
+    if (*n == 0) return false;
+    n++;
+    for (i = 0; *n != 0; i++, n++) if (*n == '.' || no_83_char(*n & 0xFF)) return true;
+    return i > 3;
+}
+bool filename_not_strict_8x3(const char* n) {
+    if (filename_not_8x3(n)) return true;
+    for (; *n; n++) if (*n >= 'a' && *n <= 'z') return true;
+    return false;
+}
+char* trimString(char* str) {
+    const size_t skip = strspn(str, " ");
+    memmove(str, str + skip, strlen(str) - skip + 1);
+    for (char* end = str + strlen(str); end > str && end[-1] == ' ';) *--end = 0;
+    return str;
+}
 
 // ---- save states -----------------------------------------------------------
 

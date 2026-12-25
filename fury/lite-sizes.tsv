@@ -5,3 +5,4 @@ cpu+3dfx	231629 55192 47641 build/lite/wdosbox-x-jspi.js 7775971 2681186 1984591
 +programs, SerializeGlobalPOD empty	231629 55192 47648 build/lite/wdosbox-x-jspi.js 7032535 2452528 1822074 build/lite/wdosbox-x-jspi.wasm
 +menu, GUI, mapper, save states	229253 54682 47252 build/lite/wdosbox-x-jspi.js 6100226 2156752 1620868 build/lite/wdosbox-x-jspi.wasm
 +other sound cards, save state tables	229253 54681 47238 build/lite/wdosbox-x-jspi.js 5699634 2025899 1525938 build/lite/wdosbox-x-jspi.wasm
++CD, image and overlay drives, IDE, floppy, DOS programs	228454 54536 47110 build/lite/wdosbox-x-jspi.js 4806439 1673114 1247607 build/lite/wdosbox-x-jspi.wasm

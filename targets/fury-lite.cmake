@@ -47,6 +47,132 @@ if (FURY_LITE)
             hardware/RetroWaveLib/Board/MasterGear hardware/RetroWaveLib/Platform/POSIX_SerialPort
             hardware/RetroWaveLib/Platform/Linux_SPI hardware/RetroWaveLib/Protocol/Serial
             hardware/imfc
+            # CD drives and images, with their audio codecs
+            dos/cdrom dos/eltorito dos/cdrom_image dos/cdrom_ioctl_linux dos/cdrom_ioctl_os2
+            dos/dos_mscdex dos/drive_iso libs/decoders/internal/ogg/framing
+            libs/decoders/internal/ogg/bitwise libs/decoders/internal/opus/celt/kiss_fft
+            libs/decoders/internal/opus/celt/rate libs/decoders/internal/opus/celt/mdct
+            libs/decoders/internal/opus/celt/cwrs libs/decoders/internal/opus/celt/modes
+            libs/decoders/internal/opus/celt/celt_decoder
+            libs/decoders/internal/opus/celt/quant_bands libs/decoders/internal/opus/celt/vq
+            libs/decoders/internal/opus/celt/mathops libs/decoders/internal/opus/celt/celt_lpc
+            libs/decoders/internal/opus/celt/celt_encoder libs/decoders/internal/opus/celt/pitch
+            libs/decoders/internal/opus/celt/laplace libs/decoders/internal/opus/celt/entenc
+            libs/decoders/internal/opus/celt/entdec libs/decoders/internal/opus/celt/entcode
+            libs/decoders/internal/opus/celt/bands libs/decoders/internal/opus/celt/celt
+            libs/decoders/internal/opus/silk/decode_parameters
+            libs/decoders/internal/opus/silk/gain_quant libs/decoders/internal/opus/silk/VQ_WMat_EC
+            libs/decoders/internal/opus/silk/init_encoder
+            libs/decoders/internal/opus/silk/NLSF_encode
+            libs/decoders/internal/opus/silk/tables_pulses_per_block
+            libs/decoders/internal/opus/silk/check_control_input
+            libs/decoders/internal/opus/silk/control_audio_bandwidth
+            libs/decoders/internal/opus/silk/interpolate
+            libs/decoders/internal/opus/silk/NLSF_decode
+            libs/decoders/internal/opus/silk/control_codec
+            libs/decoders/internal/opus/silk/resampler
+            libs/decoders/internal/opus/silk/LPC_analysis_filter
+            libs/decoders/internal/opus/silk/stereo_LR_to_MS
+            libs/decoders/internal/opus/silk/tables_gain libs/decoders/internal/opus/silk/PLC
+            libs/decoders/internal/opus/silk/quant_LTP_gains libs/decoders/internal/opus/silk/NSQ
+            libs/decoders/internal/opus/silk/LPC_fit libs/decoders/internal/opus/silk/table_LSF_cos
+            libs/decoders/internal/opus/silk/decode_indices
+            libs/decoders/internal/opus/silk/NLSF_unpack
+            libs/decoders/internal/opus/silk/stereo_find_predictor
+            libs/decoders/internal/opus/silk/shell_coder
+            libs/decoders/internal/opus/silk/LP_variable_cutoff
+            libs/decoders/internal/opus/silk/process_NLSFs
+            libs/decoders/internal/opus/silk/decode_core
+            libs/decoders/internal/opus/silk/pitch_est_tables
+            libs/decoders/internal/opus/silk/tables_pitch_lag
+            libs/decoders/internal/opus/silk/stereo_quant_pred
+            libs/decoders/internal/opus/silk/resampler_down2
+            libs/decoders/internal/opus/silk/ana_filt_bank_1 libs/decoders/internal/opus/silk/A2NLSF
+            libs/decoders/internal/opus/silk/sort libs/decoders/internal/opus/silk/decode_pulses
+            libs/decoders/internal/opus/silk/NLSF_stabilize
+            libs/decoders/internal/opus/silk/resampler_private_AR2
+            libs/decoders/internal/opus/silk/tables_NLSF_CB_WB
+            libs/decoders/internal/opus/silk/resampler_private_IIR_FIR
+            libs/decoders/internal/opus/silk/dec_API libs/decoders/internal/opus/silk/debug_silk
+            libs/decoders/internal/opus/silk/LPC_inv_pred_gain
+            libs/decoders/internal/opus/silk/tables_NLSF_CB_NB_MB
+            libs/decoders/internal/opus/silk/sigm_Q15 libs/decoders/internal/opus/silk/NSQ_del_dec
+            libs/decoders/internal/opus/silk/bwexpander
+            libs/decoders/internal/opus/silk/decode_frame
+            libs/decoders/internal/opus/silk/control_SNR libs/decoders/internal/opus/silk/enc_API
+            libs/decoders/internal/opus/silk/stereo_decode_pred
+            libs/decoders/internal/opus/silk/encode_indices
+            libs/decoders/internal/opus/silk/HP_variable_cutoff
+            libs/decoders/internal/opus/silk/code_signs libs/decoders/internal/opus/silk/log2lin
+            libs/decoders/internal/opus/silk/biquad_alt libs/decoders/internal/opus/silk/tables_LTP
+            libs/decoders/internal/opus/silk/resampler_private_up2_HQ
+            libs/decoders/internal/opus/silk/NLSF_del_dec_quant
+            libs/decoders/internal/opus/silk/bwexpander_32
+            libs/decoders/internal/opus/silk/resampler_rom
+            libs/decoders/internal/opus/silk/resampler_private_down_FIR
+            libs/decoders/internal/opus/silk/NLSF_VQ_weights_laroia
+            libs/decoders/internal/opus/silk/resampler_down2_3
+            libs/decoders/internal/opus/silk/tables_other libs/decoders/internal/opus/silk/CNG
+            libs/decoders/internal/opus/silk/NLSF_VQ libs/decoders/internal/opus/silk/lin2log
+            libs/decoders/internal/opus/silk/stereo_encode_pred
+            libs/decoders/internal/opus/silk/NLSF2A libs/decoders/internal/opus/silk/stereo_MS_to_LR
+            libs/decoders/internal/opus/silk/VAD libs/decoders/internal/opus/silk/decode_pitch
+            libs/decoders/internal/opus/silk/decoder_set_fs
+            libs/decoders/internal/opus/silk/encode_pulses
+            libs/decoders/internal/opus/silk/inner_prod_aligned
+            libs/decoders/internal/opus/silk/init_decoder
+            libs/decoders/internal/opus/silk/sum_sqr_shift
+            libs/decoders/internal/opus/silk/float/LPC_analysis_filter_FLP
+            libs/decoders/internal/opus/silk/float/LTP_analysis_filter_FLP
+            libs/decoders/internal/opus/silk/float/regularize_correlations_FLP
+            libs/decoders/internal/opus/silk/float/process_gains_FLP
+            libs/decoders/internal/opus/silk/float/inner_product_FLP
+            libs/decoders/internal/opus/silk/float/LPC_inv_pred_gain_FLP
+            libs/decoders/internal/opus/silk/float/find_pred_coefs_FLP
+            libs/decoders/internal/opus/silk/float/encode_frame_FLP
+            libs/decoders/internal/opus/silk/float/find_pitch_lags_FLP
+            libs/decoders/internal/opus/silk/float/schur_FLP
+            libs/decoders/internal/opus/silk/float/energy_FLP
+            libs/decoders/internal/opus/silk/float/sort_FLP
+            libs/decoders/internal/opus/silk/float/warped_autocorrelation_FLP
+            libs/decoders/internal/opus/silk/float/find_LTP_FLP
+            libs/decoders/internal/opus/silk/float/apply_sine_window_FLP
+            libs/decoders/internal/opus/silk/float/burg_modified_FLP
+            libs/decoders/internal/opus/silk/float/LTP_scale_ctrl_FLP
+            libs/decoders/internal/opus/silk/float/scale_copy_vector_FLP
+            libs/decoders/internal/opus/silk/float/scale_vector_FLP
+            libs/decoders/internal/opus/silk/float/pitch_analysis_core_FLP
+            libs/decoders/internal/opus/silk/float/noise_shape_analysis_FLP
+            libs/decoders/internal/opus/silk/float/bwexpander_FLP
+            libs/decoders/internal/opus/silk/float/corrMatrix_FLP
+            libs/decoders/internal/opus/silk/float/find_LPC_FLP
+            libs/decoders/internal/opus/silk/float/autocorrelation_FLP
+            libs/decoders/internal/opus/silk/float/wrappers_FLP
+            libs/decoders/internal/opus/silk/float/residual_energy_FLP
+            libs/decoders/internal/opus/silk/float/k2a_FLP libs/decoders/internal/opus/src/mlp
+            libs/decoders/internal/opus/src/opussrc libs/decoders/internal/opus/src/opus_decoder
+            libs/decoders/internal/opus/src/opus_projection_decoder
+            libs/decoders/internal/opus/src/analysis
+            libs/decoders/internal/opus/src/opus_multistream_encoder
+            libs/decoders/internal/opus/src/opus_multistream_decoder
+            libs/decoders/internal/opus/src/repacketizer
+            libs/decoders/internal/opus/src/opus_projection_encoder
+            libs/decoders/internal/opus/src/opus_encoder libs/decoders/internal/opus/src/mlp_data
+            libs/decoders/internal/opus/src/mapping_matrix
+            libs/decoders/internal/opus/src/opus_multistream libs/decoders/internal/speexdsp/buffer
+            libs/decoders/internal/speexdsp/fftwrap libs/decoders/internal/speexdsp/kiss_fftr
+            libs/decoders/internal/speexdsp/jitter libs/decoders/internal/speexdsp/kiss_fft_speex
+            libs/decoders/internal/speexdsp/filterbank libs/decoders/internal/speexdsp/resample
+            libs/decoders/internal/speexdsp/smallft libs/decoders/internal/speexdsp/preprocess
+            libs/decoders/internal/speexdsp/mdf libs/decoders/internal/speexdsp/scal
+            libs/decoders/internal/opusfile/opusfile libs/decoders/internal/opusfile/info
+            libs/decoders/internal/opusfile/internal libs/decoders/internal/opusfile/http
+            libs/decoders/internal/opusfile/wincerts libs/decoders/internal/opusfile/stream
+            # drives other than a mounted folder, and disk controllers
+            hardware/ide hardware/floppy dos/drive_physfs dos/drive_overlay dos/drive_fat
+            ints/bios_vhd ints/bios_memdisk ints/qcow2_disk
+            # the DOS programs: replaced by lite/lite-programs.cpp
+            dos/dos_programs builtin/xcopy_exe
             # replaced by lite/lite-scalers.cpp
             gui/render_scalers
             )
@@ -66,7 +192,7 @@ if (FURY_LITE)
     list(REMOVE_ITEM SOURCES_X_JSDOS_CORE
             "${NATIVE_DIR}/jsdos/jsdos-voodoo.cpp"
             "${NATIVE_DIR}/jsdos/jsdos-voodoo-vogl.cpp")
-    list(APPEND SOURCES_X_JSDOS_CORE "${LITE_DIR}/lite-stubs.cpp" "${LITE_DIR}/lite-scalers.cpp")
+    list(APPEND SOURCES_X_JSDOS_CORE "${LITE_DIR}/lite-stubs.cpp" "${LITE_DIR}/lite-programs.cpp" "${LITE_DIR}/lite-scalers.cpp")
     list(APPEND DEFINITIONS_CORE_X -DFURY_LITE=1)
     set(GL4ES_LIBRARY "")
     list(APPEND LITE_LINK_OPTIONS "-Wl,--error-limit=0")
