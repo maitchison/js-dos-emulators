@@ -12,3 +12,8 @@ cpu+3dfx	231629 55192 47641 build/lite/wdosbox-x-jspi.js 7775971 2681186 1984591
 +net cards, ports, MIDI	227792 54274 46893 build/lite/wdosbox-x-jspi.js 3721146 1127606 797915 build/lite/wdosbox-x-jspi.wasm
 +help, messages, log lines never printed	227792 54275 46866 build/lite/wdosbox-x-jspi.js 2872510 880007 658216 build/lite/wdosbox-x-jspi.wasm
 +SDL, clipboard	110695 29360 26064 build/lite/wdosbox-x-jspi.js 2475547 771204 581604 build/lite/wdosbox-x-jspi.wasm
++-Oz for cold files	110695 29358 26080 build/lite/wdosbox-x-jspi.js 2217364 706955 545304 build/lite/wdosbox-x-jspi.wasm
++-Oz jsdos-x-main	110695 29360 26071 build/lite/wdosbox-x-jspi.js 2173847 695820 538477 build/lite/wdosbox-x-jspi.wasm
++-Oz core_full, jsdos-x-main; mixer -O3	110695 29360 26071 build/lite/wdosbox-x-jspi.js 2184046 698836 539822 build/lite/wdosbox-x-jspi.wasm
++streams, regex	110695 29359 26090 build/lite/wdosbox-x-jspi.js 2136572 678695 524483 build/lite/wdosbox-x-jspi.wasm
++machine constants, shell commands, sockdrive	110162 29288 25990 build/lite/wdosbox-x-jspi.js 1911996 599957 463957 build/lite/wdosbox-x-jspi.wasm

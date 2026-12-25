@@ -4441,7 +4441,11 @@ void GFX_SDLMenuTrackHilight(DOSBoxMenu &menu,DOSBoxMenu::item_handle_t item_id)
 }
 #endif
 
+#ifdef FURY_LITE
+static constexpr bool video_debug_overlay = false;
+#else
 extern bool video_debug_overlay;
+#endif
 
 uint8_t Mouse_GetButtonState(void);
 
@@ -7036,6 +7040,9 @@ void DOSBox_ConsolePauseWait() {
 
 bool usecfgdir = false;
 bool DOSBOX_parse_argv() {
+#ifdef FURY_LITE // server_run gives none
+    return true;
+#else
     std::string tmp,optname,localname;
 
     assert(control != NULL);
@@ -7424,6 +7431,7 @@ bool DOSBOX_parse_argv() {
     }
 
     return true;
+#endif
 }
 
 void MSG_Init();

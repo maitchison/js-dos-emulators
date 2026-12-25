@@ -225,8 +225,18 @@ if (FURY_LITE)
     endforeach ()
     list(REMOVE_ITEM SOURCES_X_JSDOS_CORE
             "${NATIVE_DIR}/jsdos/jsdos-voodoo.cpp"
-            "${NATIVE_DIR}/jsdos/jsdos-voodoo-vogl.cpp")
+            "${NATIVE_DIR}/jsdos/jsdos-voodoo-vogl.cpp"
+            "${NATIVE_DIR}/jsdos/jsdos-drive.cpp" "${NATIVE_DIR}/jsdos/sockdrive/sockdrive.cpp") # disk images over the network
     list(APPEND SOURCES_X_JSDOS_CORE "${LITE_DIR}/lite-stubs.cpp" "${LITE_DIR}/lite-keyboard.cpp" "${LITE_DIR}/lite-text.cpp" "${LITE_DIR}/lite-sdl.cpp" "${LITE_DIR}/lite-programs.cpp" "${LITE_DIR}/lite-machines.cpp" "${LITE_DIR}/lite-scalers.cpp")
+    # -Oz for what runs at a DOS or BIOS call, at start-up or never. The processor, the memory and port handlers, the
+    # display, the sound and the timers keep JSDOS_OPT, and so do js-dos's own files
+    set(LITE_HOT "/src/cpu/(cpu|core_normal|core_dynrec|flags|paging|mmx|modrm|callback)\\.cpp|/src/fpu/|/src/hardware/(pic|timer|memory|iohandler|dma|sblaster|dbopl|adlib|opl|vga.*)\\.cpp|/src/gui/render\\.cpp|jsdos-x-mixer|jsdos-log")
+    foreach (source ${SOURCES_X_SDL} ${SOURCES_X_CORE} ${SOURCES_X_JSDOS_MAIN} "${LITE_DIR}/lite-stubs.cpp" "${LITE_DIR}/lite-keyboard.cpp"
+            "${LITE_DIR}/lite-text.cpp" "${LITE_DIR}/lite-programs.cpp" "${LITE_DIR}/lite-machines.cpp")
+        if (NOT source MATCHES "${LITE_HOT}")
+            set_property(SOURCE "${source}" APPEND PROPERTY COMPILE_OPTIONS -Oz)
+        endif ()
+    endforeach ()
     list(APPEND DEFINITIONS_CORE_X -DFURY_LITE=1)
     set(GL4ES_LIBRARY "")
     list(APPEND LITE_LINK_OPTIONS "-Wl,--error-limit=0")

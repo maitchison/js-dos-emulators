@@ -248,3 +248,6 @@ void MIDI_Init() {}
 bool MIDI_Available(void) { return false; }
 void MIDI_RawOutByte(uint8_t) {}
 void on_mouse_event_for_serial(int, int, uint8_t) {}
+
+// jsdos-asyncify.cpp asks whether a network disk image was read since it last slept: there is none
+bool wasSockdriveRead = false;
