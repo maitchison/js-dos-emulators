@@ -7,3 +7,4 @@ cpu+3dfx	231629 55192 47641 build/lite/wdosbox-x-jspi.js 7775971 2681186 1984591
 +other sound cards, save state tables	229253 54681 47238 build/lite/wdosbox-x-jspi.js 5699634 2025899 1525938 build/lite/wdosbox-x-jspi.wasm
 +CD, image and overlay drives, IDE, floppy, DOS programs	228454 54536 47110 build/lite/wdosbox-x-jspi.js 4806439 1673114 1247607 build/lite/wdosbox-x-jspi.wasm
 +fixes: long file names, no welcome screen	228454 54534 47110 build/lite/wdosbox-x-jspi.js 4806395 1672990 1247334 build/lite/wdosbox-x-jspi.wasm
++PC-98, DOS/V, other SVGA cards	228454 54535 47116 build/lite/wdosbox-x-jspi.js 4257412 1393071 1003919 build/lite/wdosbox-x-jspi.wasm
