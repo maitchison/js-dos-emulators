@@ -762,6 +762,9 @@ if (${EMSCRIPTEN})
         "-sEXPORT_NAME='WDOSBOXX'"
     )
 
+    if (FURY_LITE) # lite/lite-sdl.cpp in place of SDL, and no GL
+        list(FILTER WDOSBOXX_LINK_OPTIONS EXCLUDE REGEX "USE_SDL|GL_|WEBGL|FULL_ES2")
+    endif ()
     target_link_options(wdosbox-x-jspi PUBLIC
         ${WDOSBOXX_LINK_OPTIONS}
         ${LITE_LINK_OPTIONS}

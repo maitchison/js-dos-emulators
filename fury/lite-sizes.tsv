@@ -11,3 +11,4 @@ cpu+3dfx	231629 55192 47641 build/lite/wdosbox-x-jspi.js 7775971 2681186 1984591
 +code pages, keyboard layouts	228436 54533 47080 build/lite/wdosbox-x-jspi.js 3836319 1151901 820154 build/lite/wdosbox-x-jspi.wasm
 +net cards, ports, MIDI	227792 54274 46893 build/lite/wdosbox-x-jspi.js 3721146 1127606 797915 build/lite/wdosbox-x-jspi.wasm
 +help, messages, log lines never printed	227792 54275 46866 build/lite/wdosbox-x-jspi.js 2872510 880007 658216 build/lite/wdosbox-x-jspi.wasm
++SDL, clipboard	110695 29360 26064 build/lite/wdosbox-x-jspi.js 2475547 771204 581604 build/lite/wdosbox-x-jspi.wasm
