@@ -17,3 +17,5 @@ cpu+3dfx	231629 55192 47641 build/lite/wdosbox-x-jspi.js 7775971 2681186 1984591
 +-Oz core_full, jsdos-x-main; mixer -O3	110695 29360 26071 build/lite/wdosbox-x-jspi.js 2184046 698836 539822 build/lite/wdosbox-x-jspi.wasm
 +streams, regex	110695 29359 26090 build/lite/wdosbox-x-jspi.js 2136572 678695 524483 build/lite/wdosbox-x-jspi.wasm
 +machine constants, shell commands, sockdrive	110162 29288 25990 build/lite/wdosbox-x-jspi.js 1911996 599957 463957 build/lite/wdosbox-x-jspi.wasm
++s3Card constant, video modes and memory of other cards, settings of absent hardware	110162 29289 26054 build/lite/wdosbox-x-jspi.js 1824409 575266 445825 build/lite/wdosbox-x-jspi.wasm
++s3Card constant, video modes and memory of other cards, settings of absent hardware, window icon	110162 29287 25999 build/lite/wdosbox-x-jspi.js 1822337 574789 445154 build/lite/wdosbox-x-jspi.wasm

@@ -1000,7 +1000,7 @@ Bitu GUI_JoystickCount(void) {
     return sdl.num_joysticks;
 }
 
-#if !defined(MACOSX)
+#if !defined(MACOSX) && !defined(FURY_LITE)
 /* TODO: should move to its own file ================================================ */
 static unsigned char logo[32*32*4]= {
 #include "dosbox_logo.h"
@@ -1009,6 +1009,7 @@ static unsigned char logo[32*32*4]= {
 
 #if !defined(MACOSX)
 static void DOSBox_SetOriginalIcon(void) {
+#ifndef FURY_LITE // a page has no window icon
     SDL_Surface *logos;
 
 #ifdef WORDS_BIGENDIAN
@@ -1021,6 +1022,7 @@ static void DOSBox_SetOriginalIcon(void) {
         SDL_SetWindowIcon(sdl.window, logos);
 #else
         SDL_WM_SetIcon(logos,NULL);
+#endif
 #endif
 }
 #endif
@@ -8575,6 +8577,7 @@ int jsdos_main(Config *config) SDL_MAIN_NOEXCEPT {
 			}
 		}
 
+#ifndef FURY_LITE
 		// Redirect NE2000 realnic settings to pcap section
 		Section_prop * ne2000_section = static_cast<Section_prop *>(control->GetSection("ne2000"));
 		Section_prop * pcap_section = static_cast<Section_prop *>(control->GetSection("ethernet, pcap"));
@@ -8604,6 +8607,7 @@ int jsdos_main(Config *config) SDL_MAIN_NOEXCEPT {
 				}
 			}
 		}
+#endif
     }
 
 		MSG_Add("PROGRAM_CONFIG_PROPERTY_ERROR","No such section or property.\n");
@@ -9360,7 +9364,9 @@ int jsdos_main(Config *config) SDL_MAIN_NOEXCEPT {
         mainMenu.get_item("mixer_mute").check(MENU_get_mute()).refresh_item(mainMenu);
 
         mainMenu.get_item("mapper_fscaler").check(render.scale.forced).refresh_item(mainMenu);
+#ifndef FURY_LITE
         mainMenu.get_item("3dfx_voodoo").check(strcasecmp(static_cast<Section_prop *>(control->GetSection("voodoo"))->Get_string("voodoo_card"), "false")).refresh_item(mainMenu);
+#endif
         mainMenu.get_item("3dfx_glide").check(addovl).refresh_item(mainMenu);
 
         mainMenu.get_item("debug_logint21").check(log_int21).refresh_item(mainMenu);
