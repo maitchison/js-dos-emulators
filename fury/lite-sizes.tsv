@@ -1,0 +1,7 @@
+cpu+3dfx+scalers	231629 55192 47680 build/lite/wdosbox-x-jspi.js 7521406 2639884 1962462 build/lite/wdosbox-x-jspi.wasm
+cpu+3dfx	231629 55192 47641 build/lite/wdosbox-x-jspi.js 7775971 2681186 1984591 build/lite/wdosbox-x-jspi.wasm
+3dfx	231629 55191 47611 build/lite/wdosbox-x-jspi.js 8554426 2813311 2042109 build/lite/wdosbox-x-jspi.wasm
++machine constants	231629 55191 47668 build/lite/wdosbox-x-jspi.js 7220761 2532682 1884377 build/lite/wdosbox-x-jspi.wasm
++programs, SerializeGlobalPOD empty	231629 55192 47648 build/lite/wdosbox-x-jspi.js 7032535 2452528 1822074 build/lite/wdosbox-x-jspi.wasm
++menu, GUI, mapper, save states	229253 54682 47252 build/lite/wdosbox-x-jspi.js 6100226 2156752 1620868 build/lite/wdosbox-x-jspi.wasm
++other sound cards, save state tables	229253 54681 47238 build/lite/wdosbox-x-jspi.js 5699634 2025899 1525938 build/lite/wdosbox-x-jspi.wasm

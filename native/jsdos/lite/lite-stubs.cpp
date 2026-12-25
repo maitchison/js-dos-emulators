@@ -56,6 +56,27 @@ void VOODOO_PCI_SetLFB(uint32_t) {}
 bool Voodoo_OGL_Active() { return false; }
 void Voodoo_Output_Enable(bool) {}
 
+// ---- sound cards other than the Sound Blaster --------------------------------
+
+uint8_t BIOS_tandy_D4_flag = 0;
+uint8_t adlib_commandreg = 0;   // what the Sound Blaster last wrote to the OPL's index port
+void CMS_Init(Section*) {}
+void CMS_ShutDown(Section*) {}
+void GUS_Init() {}
+void GUS_DOS_Shutdown() {}
+void IMFC_Init() {}
+void INNOVA_Init() {}
+void PS1SOUND_Init() {}
+void TANDYSOUND_Init() {}
+bool TS_Get_Address(Bitu&, Bitu&, Bitu&) { return false; }
+void PC98_FM_Destroy(Section*) {}
+void DISNEY_Init() {}
+void DISNEY_Init(unsigned int) {}
+void DISNEY_Close() {}
+bool DISNEY_HasInit() { return false; }
+bool DISNEY_ShouldInit() { return false; }
+Bitu DISNEY_BasePort() { return 0; }
+
 // ---- save states -----------------------------------------------------------
 
 bool auto_save_state = false, noremark_save_state = false, force_load_state = false;

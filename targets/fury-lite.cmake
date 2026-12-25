@@ -20,6 +20,33 @@ if (FURY_LITE)
             misc/savestates output/output_ttf output/direct3d/ScalingEffect output/direct3d/hq2x_d3d
             output/direct3d/direct3d aviwriter/riff_wav_writer aviwriter/avi_rw_iobuf aviwriter/ksdataformat
             aviwriter/avi_writer aviwriter/riff aviwriter/guid
+            # sound cards other than the Sound Blaster and its OPL (dbopl), and the PC-98 ones
+            hardware/pc98_fm hardware/gus hardware/gameblaster hardware/tandy_sound hardware/innova
+            hardware/disney hardware/ps1_sound hardware/esfmu/esfm hardware/esfmu/esfm_registers
+            hardware/nukedopl hardware/opl2board/opl2board hardware/mame/ymf262 hardware/mame/fmopl
+            hardware/mame/ymdeltat hardware/mame/saa1099 hardware/mame/sn76496 hardware/reSID/voice
+            hardware/reSID/wave8580_PST hardware/reSID/wave6581_P_T hardware/reSID/wave
+            hardware/reSID/version hardware/reSID/wave6581_PS_ hardware/reSID/pot hardware/reSID/sid
+            hardware/reSID/wave6581__ST hardware/reSID/filter hardware/reSID/wave8580_PS_
+            hardware/reSID/wave8580__ST hardware/reSID/wave6581_PST hardware/reSID/extfilt
+            hardware/reSID/wave8580_P_T hardware/reSID/envelope hardware/snd_pc98/common/parts
+            hardware/snd_pc98/cbus/pcm86io hardware/snd_pc98/cbus/board86
+            hardware/snd_pc98/cbus/board26k hardware/snd_pc98/x11/dosio
+            hardware/snd_pc98/generic/keydisp hardware/snd_pc98/sound/opngeng
+            hardware/snd_pc98/sound/opngenc hardware/snd_pc98/sound/pcm86c
+            hardware/snd_pc98/sound/pcm86g hardware/snd_pc98/sound/adpcmg
+            hardware/snd_pc98/sound/adpcmc hardware/snd_pc98/sound/psggenc
+            hardware/snd_pc98/sound/psggeng hardware/snd_pc98/sound/rhythmc
+            hardware/snd_pc98/sound/sound hardware/snd_pc98/sound/tms3631g
+            hardware/snd_pc98/sound/fmtimer hardware/snd_pc98/sound/tms3631c
+            hardware/snd_pc98/sound/fmboard hardware/snd_pc98/sound/soundrom
+            hardware/snd_pc98/sound/getsnd/getsnd hardware/snd_pc98/sound/getsnd/getsmix
+            hardware/snd_pc98/sound/getsnd/getwave hardware/opl3duoboard/opl3duoboard
+            hardware/RetroWaveLib/RetroWave hardware/RetroWaveLib/RetroWave_DOSBoX
+            hardware/RetroWaveLib/Board/OPL3 hardware/RetroWaveLib/Board/MiniBlaster
+            hardware/RetroWaveLib/Board/MasterGear hardware/RetroWaveLib/Platform/POSIX_SerialPort
+            hardware/RetroWaveLib/Platform/Linux_SPI hardware/RetroWaveLib/Protocol/Serial
+            hardware/imfc
             # replaced by lite/lite-scalers.cpp
             gui/render_scalers
             )
