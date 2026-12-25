@@ -8,6 +8,7 @@
 #include "cpu.h"
 #include "glide.h"
 #include "control.h"
+#include "dos_inc.h"
 #include "joystick.h"
 #include "bios_disk.h"
 #include "ide.h"
@@ -183,10 +184,16 @@ void DOSBox_SetMenu(DOSBoxMenu&) {}
 void DOSBox_SetSysMenu(void) {}
 void UpdateOverscanMenu(void) {}
 void aspect_ratio_menu() {}
-void dos_ver_menu(bool) {}
 void update_dos_ems_menu(void) {}
 void update_pc98_clock_pit_menu(void) {}
 int GetNumScreen() { return 1; }
+
+// from menu_callback.cpp, where this menu function also decides on long file names
+void dos_ver_menu(bool start) {
+    extern int enablelfn;
+    if (start || enablelfn != -2)
+        uselfn = enablelfn == 1 || ((enablelfn == -1 || enablelfn == -2) && dos.version.major > 6);
+}
 
 // from menu.cpp: one setting of the running configuration
 void SetVal(const std::string& secname, const std::string& preval, const std::string& val) {
