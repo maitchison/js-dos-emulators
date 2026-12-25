@@ -19,3 +19,4 @@ cpu+3dfx	231629 55192 47641 build/lite/wdosbox-x-jspi.js 7775971 2681186 1984591
 +machine constants, shell commands, sockdrive	110162 29288 25990 build/lite/wdosbox-x-jspi.js 1911996 599957 463957 build/lite/wdosbox-x-jspi.wasm
 +s3Card constant, video modes and memory of other cards, settings of absent hardware	110162 29289 26054 build/lite/wdosbox-x-jspi.js 1824409 575266 445825 build/lite/wdosbox-x-jspi.wasm
 +s3Card constant, video modes and memory of other cards, settings of absent hardware, window icon	110162 29287 25999 build/lite/wdosbox-x-jspi.js 1822337 574789 445154 build/lite/wdosbox-x-jspi.wasm
++cases of other cards' video modes in vga_draw	110162 29287 26020 build/lite/wdosbox-x-jspi.js 1804043 569358 441567 build/lite/wdosbox-x-jspi.wasm
