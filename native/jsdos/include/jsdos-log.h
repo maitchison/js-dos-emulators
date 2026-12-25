@@ -30,10 +30,31 @@ struct Logger {
 
 Logger& getLogger(LOG_TYPES type, LOG_SEVERITIES severity);
 
+#ifdef FURY_LITE
+// jsdos-log.cpp prints errors, and the network's own lines, and drops everything else when it is called. Here the
+// rest is dropped at compile time, with its format strings; the arguments are still evaluated.
+template <bool PRINTED> struct LiteLog {
+  LOG_TYPES type; LOG_SEVERITIES severity;
+  template <class... A> void operator()(char const* format, A... a) const { getLogger(type, severity)(format, a...); }
+};
+template <> struct LiteLog<false> {
+  LOG_TYPES type; LOG_SEVERITIES severity;
+  template <class... A> void operator()(char const*, A...) const {}
+};
+constexpr bool liteLogPrinted(LOG_TYPES type, LOG_SEVERITIES severity) {
+  return severity == LOG_ERROR || (severity == LOG_NORMAL && type == LOG_NET);
+}
+#define LOG(type,severity) LiteLog<liteLogPrinted(type,severity)>{type,severity}
+#define UNBLOCKED_LOG(type,severity) LOG(type,severity)
+#define LOG_MSG(format,...)  LOG(LOG_MSG, LOG_NORMAL)(format, ##__VA_ARGS__)
+#define LOG_ERR(format,...)  LOG(LOG_MSG, LOG_ERROR)(format, ##__VA_ARGS__)
+#define DEBUG_ShowMsg(format,...)  LOG(LOG_MSG, LOG_NORMAL)(format, ##__VA_ARGS__)
+#else
 #define LOG(type,severity) getLogger(type,severity)
 #define UNBLOCKED_LOG(type,severity) getLogger(type,severity)
 #define LOG_MSG(format,...)  getLogger(LOG_MSG, LOG_NORMAL)(format, ##__VA_ARGS__)
 #define LOG_ERR(format,...)  getLogger(LOG_MSG, LOG_ERROR)(format, ##__VA_ARGS__)
 #define DEBUG_ShowMsg(format,...)  getLogger(LOG_MSG, LOG_NORMAL)(format, ##__VA_ARGS__)
+#endif
 
 #endif  // JS_DOS_JSDOS_LOG_H

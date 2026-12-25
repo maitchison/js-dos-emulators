@@ -83,9 +83,6 @@ void Add_VFiles(bool) {
 }
 
 void DOS_SetupPrograms(void) {
-    MSG_Add("INT21_6523_YESNO_CHARS", "yn");
-    MSG_Add("PROGRAM_IMGMOUNT_STATUS_NONE", "No drive available\n");
-    MSG_Add("PROGRAM_MOUNT_STATUS_FORMAT", "%-5s  %-58s %-12s\n");
     hidefiles = static_cast<Section_prop*>(control->GetSection("dos"))->Get_string("drive z hide files");
     Add_VFiles(false);
 }

@@ -203,6 +203,8 @@ if (FURY_LITE)
             libs/fluidsynth/fluid_rvoice_event libs/fluidsynth/fluid_settings
             libs/fluidsynth/fluid_mod libs/fluidsynth/fluid_ringbuffer libs/fluidsynth/fluid_voice
             libs/fluidsynth/fluid_adriver gui/midi debug/debug debug/debug_disasm 
+            # messages: replaced by lite/lite-text.cpp
+            misc/messages
             # replaced by lite/lite-scalers.cpp
             gui/render_scalers
             )
@@ -222,7 +224,7 @@ if (FURY_LITE)
     list(REMOVE_ITEM SOURCES_X_JSDOS_CORE
             "${NATIVE_DIR}/jsdos/jsdos-voodoo.cpp"
             "${NATIVE_DIR}/jsdos/jsdos-voodoo-vogl.cpp")
-    list(APPEND SOURCES_X_JSDOS_CORE "${LITE_DIR}/lite-stubs.cpp" "${LITE_DIR}/lite-keyboard.cpp" "${LITE_DIR}/lite-programs.cpp" "${LITE_DIR}/lite-machines.cpp" "${LITE_DIR}/lite-scalers.cpp")
+    list(APPEND SOURCES_X_JSDOS_CORE "${LITE_DIR}/lite-stubs.cpp" "${LITE_DIR}/lite-keyboard.cpp" "${LITE_DIR}/lite-text.cpp" "${LITE_DIR}/lite-programs.cpp" "${LITE_DIR}/lite-machines.cpp" "${LITE_DIR}/lite-scalers.cpp")
     list(APPEND DEFINITIONS_CORE_X -DFURY_LITE=1)
     set(GL4ES_LIBRARY "")
     list(APPEND LITE_LINK_OPTIONS "-Wl,--error-limit=0")
