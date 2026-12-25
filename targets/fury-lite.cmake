@@ -178,6 +178,8 @@ if (FURY_LITE)
             hardware/vga_pc98_dac hardware/vga_pc98_cg hardware/pc98 hardware/pc98_artic
             hardware/vga_tseng hardware/vga_pc98_crtc hardware/vga_pc98_gdc hardware/vga_paradise
             hardware/vga_pc98_gdc_draw ints/int_dosv ints/pc98_lio
+            # keyboard layouts and code page fonts
+            dos/dos_keyboard_layout
             # replaced by lite/lite-scalers.cpp
             gui/render_scalers
             )
@@ -197,7 +199,7 @@ if (FURY_LITE)
     list(REMOVE_ITEM SOURCES_X_JSDOS_CORE
             "${NATIVE_DIR}/jsdos/jsdos-voodoo.cpp"
             "${NATIVE_DIR}/jsdos/jsdos-voodoo-vogl.cpp")
-    list(APPEND SOURCES_X_JSDOS_CORE "${LITE_DIR}/lite-stubs.cpp" "${LITE_DIR}/lite-programs.cpp" "${LITE_DIR}/lite-machines.cpp" "${LITE_DIR}/lite-scalers.cpp")
+    list(APPEND SOURCES_X_JSDOS_CORE "${LITE_DIR}/lite-stubs.cpp" "${LITE_DIR}/lite-keyboard.cpp" "${LITE_DIR}/lite-programs.cpp" "${LITE_DIR}/lite-machines.cpp" "${LITE_DIR}/lite-scalers.cpp")
     list(APPEND DEFINITIONS_CORE_X -DFURY_LITE=1)
     set(GL4ES_LIBRARY "")
     list(APPEND LITE_LINK_OPTIONS "-Wl,--error-limit=0")
