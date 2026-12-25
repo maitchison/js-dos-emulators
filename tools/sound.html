@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><title>sound</title><script src="emulators/emulators.js"></script>
+<script type=module>
+// ?b=BUNDLE&secs=S: every sample the emulator sends, posted to /save as 16 bit, and when each push came
+const q = new URLSearchParams(location.search), R = window.report = {done: false, rate: 0, samples: 0, gaps: [], pushes: 0, stdout: ''};
+const delay = ms => new Promise(r => setTimeout(r, ms));
+emulators.pathPrefix = 'emulators/';
+const bytes = new Uint8Array(await (await fetch(q.get('b'))).arrayBuffer());
+const ci = await emulators.dosboxXJspiWorker(bytes, {audioWorklet: false}), parts = []; let last = 0;
+ci.events().onStdout(t => R.stdout += t); ci.events().onFrame(() => {});
+ci.events().onSoundPush(s => { const t = performance.now(); if (last && t - last > 40) R.gaps.push([Math.round(last), Math.round(t - last)]); last = t; R.pushes++; parts.push(s.slice()); R.samples += s.length; });
+await delay(Number(q.get('secs')) * 1000);
+R.rate = await ci.soundFrequency();
+const all = new Int16Array(R.samples); let o = 0; for (const p of parts) for (let i = 0; i < p.length; i++) all[o++] = Math.max(-1, Math.min(1, p[i])) * 32767;
+await fetch('/save?' + q.get('name'), {method: 'POST', body: all.buffer});
+R.done = true;
+</script>

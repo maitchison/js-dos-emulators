@@ -1,3 +1,45 @@
+# DOSBox-X lite (`FURY_LITE`, on jit-0111b)
+
+jit-0111b below with one more CMake option, `-DFURY_LITE=ON`: the JSPI build
+without the parts Airtime, Destruct and the module player never use (fury-rnvcq2).
+Branch `fury-lite` here and in `native/dosbox-x`. Without the option the sources
+compile to jit-0111b. Sizes after each cut: `fury/lite-sizes.tsv`.
+
+| | raw | gzip 6 | Brotli 11 |
+|---|---|---|---|
+| jit-0111b wasm | 9,899,752 | 3,183,563 | 2,306,481 |
+| lite wasm | 1,804,043 | 569,358 | 441,567 |
+| jit-0111b js | 232,230 | 55,396 | 47,791 |
+| lite js | 110,162 | 29,287 | 26,020 |
+
+How it is cut:
+
+- `targets/fury-lite.cmake`: the option, the source files left out (`LITE_DROP`),
+  the files kept at `-O3` (`LITE_HOT`: CPU, JIT, FPU, video, sound, mixer; the rest is `-Oz`).
+- `native/jsdos/lite/`: what replaces them. `lite-stubs.cpp` (empty devices),
+  `lite-programs.cpp` (MOUNT, IPXNET, COMMAND), `lite-machines.cpp`, `lite-keyboard.cpp`
+  (code page 437, US layout), `lite-text.cpp` (the messages kept), `lite-sdl.cpp`
+  (a memory surface and a clock in place of SDL2), `lite-scalers.cpp` (1x, and lines
+  or columns doubled), `lite-stream.h` (small string streams).
+- `#ifdef FURY_LITE` in the core where a file is kept in part. `machine`, `svgaCard` and
+  `s3Card` are constants there, so the compiler drops the code of every other machine.
+
+It runs only `machine=svga_s3trio64v+` (any other stops with an error), folder mounts,
+Sound Blaster with OPL (dbopl), the PC speaker, IPX and the gameport. Not in it: 3dfx,
+Glide, OpenGL; the 8086, 286, 386, prefetch, simple and x86 dynamic cores; CD, floppy
+and hard disk images, sockdrive, overlay mounts; GUS, MIDI, MPU-401 and the other
+sound cards; parallel ports, modem, NE2000; PC-98, DOS/V, other code pages and
+keyboards; save states, capture, menus, the mapper, BIOS setup; CONFIG, MIXER, MODE,
+KEYB, IMGMOUNT, BOOT and the other DOS programs; 16 shell commands and all `/?` help.
+
+A settings section that is dropped (`DOSBOX_SetupConfigSections`) must have no reader left:
+`GetSection` returns null for it, address 0 is readable in wasm, and the emulator hangs with no message.
+
+Built with Emscripten 6.0.9: `tools/cfg.sh`, then `ninja -C build/lite wdosbox-x-jspi`.
+Check a change with `tools/smoke.sh` (two 900-frame races against jit-0111b's frame hashes).
+
+---
+
 # jit-0111b (JIT sleep fix on jit-0111)
 
 jit-0111 below plus one change, `native/jsdos/jsdos-asyncify.cpp` (fury-kd2j4):

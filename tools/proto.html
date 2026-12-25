@@ -1,0 +1,56 @@
+<!doctype html><meta charset=utf-8><title>proto</title><canvas id=c></canvas>
+<script src="emulators/emulators.js"></script>
+<script type=module>
+// The calls the site's pages make on the emulator, on a DOS prompt: shell, files, save bundle, controller, pause, exit.
+const R = window.report = {steps: [], out: '', stdout: '', errors: [], done: false};
+const delay = ms => new Promise(r => setTimeout(r, ms));
+const lim = (p, ms, what) => Promise.race([p, delay(ms).then(() => { throw new Error(what + ' timed out'); })]);
+const step = async (name, f, ms = 15000) => { try { R.steps.push([name, await lim(f(), ms, name)]); } catch (e) { R.steps.push([name, 'FAILED ' + (e.message || e)]); } };
+const paths = (n, at = '') => (n.nodes || []).flatMap(k => [at + k.name + (k.nodes ? '/' : ':' + k.size), ...paths(k, at + k.name + '/')]);
+const text = b => new TextDecoder().decode(b);
+try {
+  emulators.pathPrefix = 'emulators/';
+  const bytes = new Uint8Array(await (await fetch('proto.jsdos')).arrayBuffer());
+  const init = [{path: 'config.ini', contents: new TextEncoder().encode('from=initfs\r\n')}];
+  const ci = await emulators.dosboxXJspiWorker([bytes, ...init], {audioWorklet: false});
+  let frames = 0, sound = 0, size = '';
+  ci.events().onStdout(t => R.stdout += t);
+  ci.events().onFrameSize((w, h) => size = w + 'x' + h);
+  ci.events().onFrame(() => frames++);
+  ci.events().onSoundPush(s => sound += s.length);
+  const until = async (f, ms = 20000) => { for (let t = 0; t < ms; t += 100) { if (await f()) return true; await delay(100); } throw new Error('wait timed out'); };
+  const key = async k => { ci.sendKeyEvent(k, true); await delay(80); ci.sendKeyEvent(k, false); };
+  await step('boot', () => until(() => R.stdout.includes('Press any key')).then(() => size));
+  const tree = async () => paths(await ci.fsTree());
+  await step('fsTree', async () => (await tree()).filter(p => !p.includes('.jsdos')).sort());
+  await step('initFs file', async () => text(await ci.fsReadFile('config.ini')));
+  await step('fsWriteFile', () => ci.fsWriteFile('web.txt', new TextEncoder().encode('written by the page\r\n')));
+  await step('fsWriteFile dir', () => ci.fsWriteFile('new/deep/a.txt', new TextEncoder().encode('deep\r\n')));
+  await key(257);
+  await step('batch', () => until(async () => (await tree()).some(p => p.includes('done.txt'))));
+  await step('out.txt', async () => { R.out = text(await ci.fsReadFile('out.txt')); return R.out.length > 0; });
+  await step('fsReadFile typed', async () => text(await ci.fsReadFile('typed.txt')));
+  await step('fsDeleteFile', () => ci.fsDeleteFile('typed.txt'));
+  await step('fsDeleteFile dir', () => ci.fsDeleteFile('new'));
+  await step('tree after', async () => (await tree()).filter(p => !p.includes('.jsdos')).sort());
+  for (const only of [true, false]) await step('persist ' + only, async () => {
+    const z = await ci.persist(only); if (!z) return null;
+    const b = z instanceof Uint8Array ? z : new Uint8Array(z), v = new DataView(b.buffer, b.byteOffset, b.length), names = [];
+    for (let i = 0; i + 46 < b.length; i++) if (v.getUint32(i, true) === 0x02014b50) { const n = v.getUint16(i + 28, true); names.push(text(b.subarray(i + 46, i + 46 + n)) + ':' + v.getUint32(i + 24, true) + ':' + v.getUint32(i + 16, true).toString(16)); i += 45 + n; }
+    return names.sort();
+  });
+  await step('joystick', async () => {
+    ci.sendBackendEvent({type: 'wc-joystick', connected: true, x: -1, y: 0.5, buttons: 1, x2: 0, y2: 0, axes: [-1, 0.5, 0, 0]}); await delay(300);
+    return 'sent'; });
+  await step('mute/unmute', async () => { ci.mute(); await delay(200); ci.unmute(); return 'ok'; });
+  await step('pause/resume', async () => {
+    ci.pause(); await delay(500); const a = await lim(ci.asyncifyStats(), 5000, 'stats'); await delay(1000);
+    ci.resume(); await delay(800); const b = await lim(ci.asyncifyStats(), 5000, 'stats'); return b.cycles > a.cycles || b.messageSent > a.messageSent ? 'runs again' : 'NOT RUNNING ' + JSON.stringify([a, b]); });
+  await step('screenshot', async () => { const s = await ci.screenshot(); return s.width + 'x' + s.height; });
+  // type a command at the prompt
+  await step('typing', async () => { for (const k of [69, 67, 72, 79, 32, 72, 73, 257]) { await key(k); } await delay(500); return R.stdout.split('\n').slice(-3).join('|'); });
+  await step('sound', async () => sound > 0);
+  await step('exit', () => ci.exit());
+} catch (e) { R.errors.push(String(e && e.stack || e)); }
+R.done = true;
+</script>
