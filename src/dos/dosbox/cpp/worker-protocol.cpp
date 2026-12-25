@@ -10,6 +10,8 @@
 
 #include <sockdrive.h>
 #include <filesystem>
+#include <dirent.h>
+#include <unistd.h>
 
 NetworkType connectNetwork = NETWORK_NA;
 std::string connectToAddress("");
@@ -1171,6 +1173,7 @@ EM_JS(void, em_net_disconnect, (uint32_t peerId), {
   Module.sendMessage("ws-net-disconnect", { peerId });
 });
 
+#ifndef FURY_LITE // no disk images over the network
 extern "C" void EMSCRIPTEN_KEEPALIVE em_client_sockdrive_opened(
   uint32_t handle, uint32_t size, uint32_t heads, uint32_t cylinders, uint32_t sectors,
   uint32_t sectorSize, uint32_t aheadRange, uint32_t emptyRangesCount,
@@ -1267,6 +1270,8 @@ void server_sockdrive_write_sector(uint32_t handle, uint32_t sector, uint8_t* bu
   em_server_sockdrive_write_sector(handle, sector, buffer);
 }
 
+#endif
+
 int server_net_send(uint32_t peerId, const void *datap, int len) {
   return em_net_send(peerId, datap, len) ? len : -1;
 }
@@ -1284,7 +1289,19 @@ void server_unload() {
 }
 
 extern "C" int EMSCRIPTEN_KEEPALIVE fsDeleteFile(const char* path) {
+#ifdef FURY_LITE // the same, without std::filesystem
+  if (!unlink(path)) return 1;
+  DIR* dir = opendir(path);
+  if (!dir) return 0;
+  while (dirent* entry = readdir(dir)) {
+    std::string name = entry->d_name;
+    if (name != "." && name != "..") fsDeleteFile((std::string(path) + "/" + name).c_str());
+  }
+  closedir(dir);
+  return rmdir(path) ? 0 : 1;
+#else
   return std::filesystem::remove_all(path) ? 1 : 0;
+#endif
 }
 
 extern "C" const char* EMSCRIPTEN_KEEPALIVE emGetRunningProgram() {
